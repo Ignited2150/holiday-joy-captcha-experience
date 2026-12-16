@@ -41,6 +41,13 @@
 
   .logo{position:absolute;left:50%;top:56px;width:200px;height:80px;margin-left:-100px;transform-origin:50% 0}
   .mob .logo{top:213px;transform:scale(1.71)}
+  .logo{transition:transform .8s cubic-bezier(.3,1.4,.5,1)}
+  .on-final .logo{transform:scale(1.5)}
+  .mob.on-final .logo{transform:scale(2.15)}
+  .mob.short.on-final .logo{transform:scale(1.9)}
+  .mob #s-final{top:400px;bottom:150px}
+  .mob.short #s-final{top:380px;bottom:110px}
+  .mob.short .final{zoom:.88}
   .logo img{width:100%;display:block}
   .logo svg{position:absolute;left:92px;top:4px;width:15px;height:33px;overflow:visible}
   .logo svg path{transform-origin:22px 100px;animation:flick 1.5s ease-in-out infinite}
@@ -219,9 +226,31 @@
   .mob .final .d{display:none}
   .final br.d{display:inline}
   .mob .final br.d{display:none}
-  .treats{width:685px;margin-top:84px;transform-origin:50% 100%}
-  .mob .treats{width:740px;margin-top:170px}
-  .screen.active .treats{animation:treats 1s cubic-bezier(.3,1.5,.5,1) .7s both, bob 3.6s ease-in-out 1.8s infinite}
+  .treats{position:relative;width:685px;height:212px;margin-top:84px;transform-origin:50% 100%}
+  .mob .treats{zoom:1.08;margin-top:157px}
+  .treats > img,.treats > svg{position:absolute;left:0;top:0;width:685px;height:212px;overflow:visible}
+  .screen.active .treats{animation:treats 1s cubic-bezier(.3,1.5,.5,1) .7s both}
+  /* steam curls up out of the mug */
+  .steam path{fill:none;stroke:#0b1636;stroke-width:4.6;stroke-linecap:round;stroke-dasharray:100 100;stroke-dashoffset:100;
+    animation:steam 2.8s ease-in-out infinite}
+  .steam path:nth-child(2){animation-delay:-.9s}
+  .steam path:nth-child(3){animation-delay:-1.8s}
+  .steam{transform-origin:184px 98px;animation:waft 2.2s ease-in-out infinite alternate}
+  @keyframes steam{0%{stroke-dashoffset:100;opacity:0}12%{opacity:1}55%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:-100;opacity:0}}
+  @keyframes waft{from{transform:skewX(-6deg)}to{transform:skewX(6deg)}}
+  /* snow falling inside the globe */
+  .globe-snow circle{animation:globe linear infinite}
+  @keyframes globe{0%{transform:translateY(0);opacity:1}85%{opacity:1}100%{transform:translateY(var(--fall));opacity:0}}
+  /* the gingerbread man sways, beams and blushes */
+  .ginger{transform-origin:580px 192px;animation:gsway 2.6s ease-in-out infinite}
+  .ginger img,.ginger svg{position:absolute;left:0;top:0;width:685px;height:212px;overflow:visible}
+  @keyframes gsway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg) translateY(-3px)}}
+  .grin{transform-box:fill-box;transform-origin:50% 0;animation:grin 3.2s ease-in-out infinite}
+  .blush{animation:blush 3.2s ease-in-out infinite}
+  @keyframes grin{0%,18%,100%{transform:scale(.2,.1);opacity:0}30%,78%{transform:none;opacity:1}}
+  @keyframes blush{0%,18%,100%{opacity:0}30%,78%{opacity:.55}}
+  .zing{transform-origin:650px 115px;animation:zing 1.3s ease-in-out infinite}
+  @keyframes zing{0%,100%{opacity:1;transform:none}50%{opacity:.4;transform:translateX(5px)}}
   @keyframes treats{from{transform:translateY(40px) scale(.9);opacity:0}to{transform:none;opacity:1}}
   @keyframes bob{0%,100%{transform:none}50%{transform:translateY(-6px)}}
   .replay{
@@ -327,7 +356,26 @@
     <div class="final">
       <h1 class="reveal" style="animation-delay:.25s">Wishing you more of<br class="d"> what brings you <span class="joy">joy.<i></i></span></h1>
       <p class="reveal" style="animation-delay:.5s"><span class="d">Warmest wishes for a happy,<br>healthy &amp; inspiring season ahead.</span><span class="m">Warmest wishes<br>for a happy, healthy<br>&amp; inspiring season ahead.</span></p>
-      <img class="treats" src="assets/treats.png" alt="Hot cocoa, a gift, a snow globe and a gingerbread cookie">
+      <div class="treats" role="img" aria-label="Hot cocoa, a gift, a snow globe and a gingerbread cookie">
+        <img src="assets/treats-base.png" alt="">
+        <svg class="steam" viewBox="0 0 685 212" aria-hidden="true">
+          <path pathLength="100" d="M172 98C164 84 180 74 173 60C166 46 184 36 178 14"/>
+          <path pathLength="100" d="M183 98C177 86 193 78 188 64C183 52 198 46 194 30"/>
+          <path pathLength="100" d="M194 98C190 88 206 80 202 68C198 58 208 50 205 38"/>
+        </svg>
+        <svg viewBox="0 0 685 212" aria-hidden="true">
+          <defs><clipPath id="globeClip"><circle cx="470" cy="100" r="62"/></clipPath></defs>
+          <g class="globe-snow" id="globeSnow" clip-path="url(#globeClip)"></g>
+        </svg>
+        <div class="ginger">
+          <img src="assets/treats-ginger.png" alt="">
+          <svg viewBox="0 0 685 212" aria-hidden="true">
+            <circle class="blush" cx="563" cy="99" r="5.5" fill="#ff7a8a" opacity="0"/>
+            <circle class="blush" cx="596" cy="99" r="5.5" fill="#ff7a8a" opacity="0"/>
+            <path class="grin" d="M566 97.5Q579 98.5 592 97.5Q590 112 579 112Q568 112 566 97.5Z" fill="#7a2416" stroke="#3a1208" stroke-width="1.6" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
       <button class="replay reveal" id="btnReplay" style="animation-delay:1.3s">
         <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v4.5H15"/></svg>
         Play again
@@ -355,10 +403,11 @@
     const vw = document.documentElement.clientWidth, vh = document.documentElement.clientHeight;
     const mob = vw / vh < 0.85;
     let W, H;
-    if (mob){ W = 921; H = Math.min(2300, Math.max(1450, W * vh / vw)); }
+    if (mob){ W = 921; H = Math.min(2300, Math.max(1720, W * vh / vw)); }
     else    { H = 1125; W = Math.min(2800, Math.max(1500, H * vw / vh)); }
     stage.style.width = W + 'px'; stage.style.height = H + 'px';
     stage.classList.toggle('mob', mob);
+    stage.classList.toggle('short', mob && H < 1900);   // phones with little height to spare
     scale = Math.min(vw / W, vh / H);
     stage.style.transform = `translate(-50%,-50%) scale(${scale})`;
     if (modal.classList.contains('show')) placeModal();
@@ -374,6 +423,7 @@
     to.classList.add('active');
     current = name;
     if (name === 'final') letItSnow(true); else letItSnow(false);
+    stage.classList.toggle('on-final', name === 'final');
   }
 
   /* ---------- tiny WebAudio chimes ---------- */
@@ -522,18 +572,35 @@
   function letItSnow(on){
     snowfall.innerHTML = '';
     if (!on) return;
-    for (let i = 0; i < 60; i++){
+    for (let i = 0; i < 170; i++){
       const f = document.createElement('i');
-      const sz = 4 + Math.random()*7;
+      const sz = Math.random() < .15 ? 10 + Math.random()*7 : 3 + Math.random()*7;
       f.style.width = f.style.height = sz + 'px';
       f.style.left = (Math.random()*100) + '%';
       f.style.background = Math.random() < .35 ? '#9cc8f0' : '#ffffff';
       f.style.boxShadow = '0 0 3px rgba(60,120,200,.35)';
       f.style.opacity = .55 + Math.random()*.45;
       f.style.setProperty('--dx', (Math.random()*140 - 70) + 'px');
-      f.style.animationDuration = (10 + Math.random()*12) + 's';
-      f.style.animationDelay = (-Math.random()*20) + 's';
+      f.style.animationDuration = (sz > 10 ? 8 + Math.random()*5 : 11 + Math.random()*12) + 's';
+      f.style.animationDelay = (-Math.random()*22) + 's';
       snowfall.appendChild(f);
+    }
+    // a little blizzard inside the snow globe
+    const g = $('globeSnow');
+    if (!g.childElementCount){
+      for (let i = 0; i < 26; i++){
+        const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        const x = 414 + Math.random()*112, y = 30 + Math.random()*30;
+        c.setAttribute('cx', x.toFixed(1)); c.setAttribute('cy', y.toFixed(1));
+        c.setAttribute('r', (1.4 + Math.random()*2).toFixed(1));
+        const blue = Math.random() < .3;
+        c.setAttribute('fill', blue ? '#2f78d6' : '#ffffff');
+        if (!blue){ c.setAttribute('stroke', '#9bbde6'); c.setAttribute('stroke-width', '.6'); }
+        c.style.setProperty('--fall', (134 - y) + 'px');   // land on the snow inside the globe
+        c.style.animationDuration = (3.2 + Math.random()*2.8) + 's';
+        c.style.animationDelay = (-Math.random()*6) + 's';
+        g.appendChild(c);
+      }
     }
   }
   $('btnReplay').addEventListener('click', () => {

@@ -133,3 +133,32 @@ save(layer(armR), "snow-arm-r.png")
 save(layer(lines), "snow-lines.png")
 save(layer(front & ~(armL | armR)), "snow-front.png")
 save(sm, "snowman.png")
+
+# ---- final-screen treats split into layers: the steam is redrawn live in SVG,
+# and the gingerbread man is cut out so he can sway
+T = np.asarray(Image.open(OUT / "treats.png")).astype(float)
+th, tw = T.shape[:2]
+ty, tx = np.mgrid[0:th, 0:tw]
+base = T.copy()
+base[0:97, 162:215, 3] = 0                       # printed steam above the mug (redrawn live)
+base[0:80, 157:162, 3] = 0
+r_, g_, b_ = T[..., 0], T[..., 1], T[..., 2]
+tan = (r_ > 190) & (g_ > 130) & (g_ < 215) & (b_ < 160) & (r_ - b_ > 60)
+tan &= (tx > 515) & (ty > 55)
+tan = nd.binary_opening(tan, iterations=1)
+lab, n = nd.label(tan)
+sizes = nd.sum(tan, lab, range(1, n + 1))
+body = np.isin(lab, [i + 1 for i, sz in enumerate(sizes) if sz > 25])   # every patch of cookie
+body = nd.binary_fill_holes(nd.binary_closing(body, iterations=3))
+lumG = T[..., :3].mean(2)
+ginger = nd.binary_dilation(body, iterations=6) & (T[..., 3] > 0) & (body | (lumG < 170))
+ginger = nd.binary_fill_holes(ginger)
+blue = (b_ - r_ > 40)
+ginger &= ~blue & (ty < 200)
+G = T.copy(); G[..., 3] = G[..., 3] * ginger
+halo = nd.binary_dilation(body, iterations=8) & ~ginger & (ty < 178)   # pale fringe left behind him
+base[..., 3] = base[..., 3] * ~(ginger | halo)
+save(Image.fromarray(base.astype("uint8"), "RGBA"), "treats-base.png")
+save(Image.fromarray(G.astype("uint8"), "RGBA"), "treats-ginger.png")
+ys, xs = np.where(ginger)
+print("ginger bbox", xs.min(), ys.min(), xs.max(), ys.max())
