@@ -1,0 +1,29 @@
+Ignited Holiday Joy experience: website files
+=============================================
+
+What's in this folder
+- index.html   the whole experience (page, styles and code)
+- assets/      the illustrations it uses
+
+Put it on your website
+1. Upload this whole "holiday-joy" folder to your web host, keeping the
+   assets folder next to index.html. Most hosts let you do this through
+   their file manager or by FTP/SFTP.
+2. Visit https://YOUR-SITE.com/holiday-joy/ and it plays.
+
+   You can rename the folder (for example to "holidays"); the address
+   changes to match. To make it your site's home page instead, upload
+   index.html and the assets folder to the site's root folder.
+
+Embed it inside an existing page
+After uploading, add this where you want it to appear:
+
+  <iframe src="/holiday-joy/" title="Ignited Happy Holidays"
+          style="width:100%;height:80vh;border:0"></iframe>
+
+Good to know
+- It's a plain static page: no server code, database or install needed.
+  It works on any host (Squarespace/Wix "embed code" blocks need the files
+  hosted somewhere first, then use the iframe above).
+- Fonts load from Google Fonts, so visitors need an internet connection.
+- To try it on your computer first, just double-click index.html.

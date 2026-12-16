@@ -30,3 +30,22 @@ out = ROOT / "dist" / "ignited-holiday-standalone.html"
 out.parent.mkdir(exist_ok=True)
 out.write_text(html)
 print(f"wrote {out.relative_to(ROOT)} ({out.stat().st_size // 1024} KB)")
+
+# ---- upload-ready website folder, zipped: dist/holiday-joy-website.zip
+import shutil
+import zipfile
+
+site = ROOT / "dist" / "site" / "holiday-joy"
+shutil.rmtree(site.parent, ignore_errors=True)
+(site / "assets").mkdir(parents=True)
+page = (ROOT / "index.html").read_text()
+(site / "index.html").write_text(page)
+used = set(re.findall(r"assets/([\w-]+\.(?:png|jpg|svg))", page)) | {f"tile{i}.jpg" for i in range(9)}
+for name in sorted(used):
+    shutil.copy(ASSETS / name, site / "assets" / name)
+shutil.copy(ROOT / "tools" / "HOW-TO-UPLOAD.txt", site / "HOW-TO-UPLOAD.txt")
+archive = ROOT / "dist" / "holiday-joy-website.zip"
+with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as z:
+    for f in sorted(site.rglob("*")):
+        z.write(f, f.relative_to(site.parent))
+print(f"wrote {archive.relative_to(ROOT)} ({archive.stat().st_size // 1024} KB, {len(used)} images)")

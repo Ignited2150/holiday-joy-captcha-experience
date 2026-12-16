@@ -13,18 +13,24 @@ It has separate desktop and phone layouts, each matching its design, and scales 
 
 Open `index.html` in a browser. It needs no server or install. Fonts (Poppins and Zilla Slab) load from Google Fonts.
 
-## Single-file version
+## Put it on your website
 
-To share it as one file with every image inlined, run:
+Run:
 
 ```bash
 python3 build.py
 ```
 
-This writes `dist/ignited-holiday-standalone.html`, which you can email or host anywhere.
+This makes two things in `dist/`:
+
+- `holiday-joy-website.zip`: a `holiday-joy` folder with `index.html`, the images it uses and `HOW-TO-UPLOAD.txt`. Upload the folder to any web host and visit `/holiday-joy/`. The guide also shows how to embed it in an existing page with an iframe.
+- `ignited-holiday-standalone.html`: the same page as one file with every image inlined, handy for emailing or quick hosting.
+
+It's a static page: no server code, database or install needed.
 
 ## Files
 
 - `index.html`: the whole experience (markup, CSS and JavaScript).
 - `assets/`: illustrations cut from the design mockups, with transparent backgrounds. The snowman is split into layers (`snow-body`, `snow-head`, `snow-arm-l`, `snow-arm-r`, `snow-lines`, `snow-front`) so he can be animated; `snowman.png` is the whole figure.
+- `tools/HOW-TO-UPLOAD.txt`: the upload guide packed into the website zip.
 - `tools/extract_assets.py`: recreates `assets/` from the desktop mockups (`python3 tools/extract_assets.py DESIGN_DIR`).
