@@ -2,306 +2,245 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ignited — Happy Holidays</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;1,700;1,800&family=Zilla+Slab:ital,wght@1,300&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Poppins:ital,wght@0,400;0,500;0,600;0,800;1,800&family=Zilla+Slab:ital,wght@1,400&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#1b1b1b;
-    --paper:#f1efeb;
-    --blue:#0a63d1;
+    --bg:#f8efe8;
+    --navy:#0b1636;
+    --ink:#10233f;
+    --blue:#0155c1;
+    --btn:#025bc4;
+    --bright:#0a6ad6;
+    --ring:#2cb0e1;
     --flame:#2a9be0;
-    --tile-sel:#d6ebf8;
-    --tile-border:#2a8de0;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{height:100%}
-  body{
-    background:var(--paper);
-    font-family:"Poppins",system-ui,sans-serif;
-    color:var(--ink);
-    overflow:hidden;
-    -webkit-font-smoothing:antialiased;
-  }
-  /* paper grain over everything */
+  body{background:var(--bg);font-family:"Poppins",system-ui,sans-serif;color:var(--ink);overflow:hidden;-webkit-font-smoothing:antialiased}
+  /* paper grain */
   body::after{
-    content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.35;mix-blend-mode:multiply;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55  0 0 0 0 .53  0 0 0 0 .5  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:200;opacity:.3;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .6  0 0 0 0 .55  0 0 0 0 .5  0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
+  button{font:inherit;color:inherit;border:none;background:none;cursor:pointer}
 
-  /* ---------- stage: fixed design size, scaled to fit ---------- */
+  /* ---------- stage: the design canvas, scaled to the screen ---------- */
   #viewport{position:fixed;inset:0;overflow:hidden}
-  #stage{
-    position:absolute;left:50%;top:50%;
-    width:1536px;height:1024px;
-    transform-origin:center center;
-  }
-  .browser{
-    position:absolute;inset:20px 46px;
-    border:2.5px solid var(--ink);border-radius:26px;
-    overflow:hidden;overflow:clip;
-  }
-  .bar{
-    position:absolute;left:0;right:0;top:0;height:58px;
-    border-bottom:2.5px solid var(--ink);
-    display:flex;align-items:center;gap:14px;padding:0 26px 0 32px;
-  }
-  .dots{display:flex;gap:11px}
-  .dots i{width:15px;height:15px;border-radius:50%;background:#333;display:block}
-  .url{flex:1;height:24px;border:1.8px solid #444;border-radius:20px;margin-left:80px;margin-right:10px}
-  .star{width:28px;height:28px}
+  #stage{position:absolute;left:50%;top:50%;width:2000px;height:1125px;transform-origin:center center}
 
-  .pine{position:absolute;pointer-events:none;transform-origin:0 0;animation:sway 7s ease-in-out infinite}
-  .pine.tl{left:0;top:58px;width:431px}
-  .pine.br{right:0;bottom:0;width:307px;transform-origin:100% 100%;animation-delay:-3s}
-  .holly{position:absolute;pointer-events:none;width:380px;animation:sway 8s ease-in-out infinite}
-  .holly.tr{right:0;top:58px;transform-origin:95% 10%;animation-delay:-1.5s}
-  .holly.bl{left:0;bottom:0;transform-origin:5% 90%;animation-delay:-5s}
-  @keyframes sway{0%,100%{transform:rotate(0)}50%{transform:rotate(1.2deg)}}
+  .pine{position:absolute;pointer-events:none;animation:sway 7s ease-in-out infinite}
+  .pine.tl{left:0;top:22px;width:400px;transform-origin:0 30%}
+  .pine.br{right:0;bottom:0;width:460px;transform-origin:100% 80%;animation-delay:-3.5s}
+  .mob .pine.tl{top:40px;width:405px}
+  .mob .pine.br{bottom:10px;width:498px}
+  @keyframes sway{0%,100%{transform:rotate(0)}50%{transform:rotate(1.4deg)}}
 
-  .content{position:absolute;left:0;right:0;top:58px;bottom:0}
-  .logo{
-    position:absolute;left:50%;top:32px;width:215px;transform:translateX(-50%);
-  }
+  .logo{position:absolute;left:50%;top:56px;width:200px;height:80px;margin-left:-100px;transform-origin:50% 0}
+  .mob .logo{top:213px;transform:scale(1.71)}
   .logo img{width:100%;display:block}
-  .logo .mini-flame{position:absolute;left:97px;top:6px;width:20px;height:40px;overflow:visible}
-  .logo .mini-flame use{transform-origin:22px 100px;animation:flick 1.4s ease-in-out infinite}
+  .logo svg{position:absolute;left:92px;top:4px;width:15px;height:33px;overflow:visible}
+  .logo svg path{transform-origin:22px 100px;animation:flick 1.5s ease-in-out infinite}
+  @keyframes flick{
+    0%,100%{transform:scale(1,1) skewX(0)}
+    25%{transform:scale(1.06,.93) skewX(-4deg)}
+    50%{transform:scale(.95,1.07) skewX(3deg)}
+    75%{transform:scale(1.03,.97) skewX(-2deg)}
+  }
 
   /* ---------- screens ---------- */
   .screen{
-    position:absolute;inset:0;
+    position:absolute;left:0;right:0;top:170px;bottom:40px;
     display:flex;align-items:center;justify-content:center;
-    opacity:0;visibility:hidden;
-    transition:opacity .6s ease, transform .6s ease, visibility 0s .6s;
-    transform:translateY(24px) scale(.98);
+    opacity:0;visibility:hidden;transform:translateY(30px);
+    transition:opacity .55s ease, transform .55s ease, visibility 0s .55s;
   }
-  .screen.active{opacity:1;visibility:visible;transform:none;transition:opacity .6s ease .15s, transform .6s cubic-bezier(.2,.8,.2,1) .15s, visibility 0s}
-  .screen.leaving{opacity:0;transform:translateY(-24px) scale(.98)}
+  .mob .screen{top:360px;bottom:360px}
+  .screen.active{opacity:1;visibility:visible;transform:none;transition:opacity .6s ease .2s, transform .7s cubic-bezier(.2,.8,.2,1) .2s, visibility 0s}
+  .screen.leaving{opacity:0;transform:translateY(-30px)}
 
-  /* screen 1: not a robot */
-  .robot-card{
-    margin-top:-56px;
-    width:816px;height:274px;
-    border:2.5px solid var(--ink);border-radius:36px;
-    background:rgba(244,242,238,.85);
-    box-shadow:0 18px 40px rgba(0,0,0,.08), 0 4px 10px rgba(0,0,0,.05);
-    display:flex;align-items:center;padding-left:76px;position:relative;
+  /* ===== screen 1: I'm not a robot ===== */
+  .robot{display:flex;align-items:center;gap:90px;margin-top:-20px;position:relative}
+  .mob .robot{flex-direction:column;gap:34px;margin-top:0}
+  .robot-box{
+    width:473px;height:154px;border:4px solid var(--navy);border-radius:24px;
+    display:flex;align-items:center;padding-left:37px;background:rgba(255,255,255,.12);
   }
+  .mob .robot-box{zoom:1.222}
   .checkbox{
-    width:78px;height:78px;border:3px solid var(--ink);border-radius:10px;
-    background:#fff8;cursor:pointer;position:relative;flex:none;
-    transition:transform .15s ease, border-color .3s;
+    width:71px;height:71px;flex:none;border:4px solid var(--navy);border-radius:9px;background:rgba(255,255,255,.3);
+    position:relative;cursor:pointer;transition:transform .15s, border-color .25s;
   }
-  .checkbox:hover{transform:scale(1.04)}
-  .checkbox:focus-visible{outline:3px solid var(--flame);outline-offset:4px}
-  .checkbox .spin{
-    position:absolute;inset:12px;border-radius:50%;
-    border:5px solid var(--flame);border-top-color:transparent;opacity:0;
-  }
+  .checkbox:hover{transform:scale(1.05)}
+  .checkbox:focus-visible{outline:4px solid var(--flame);outline-offset:5px}
+  .checkbox .spin{position:absolute;inset:11px;border-radius:50%;border:5px solid var(--bright);border-top-color:transparent;opacity:0}
   .checkbox.loading{border-color:transparent;background:transparent}
   .checkbox.loading .spin{opacity:1;animation:spin .7s linear infinite}
-  .checkbox svg{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);overflow:visible}
-  .checkbox svg path{
-    fill:none;stroke:var(--flame);stroke-width:11;stroke-linecap:round;stroke-linejoin:round;
-    stroke-dasharray:110;stroke-dashoffset:110;
-  }
+  .checkbox svg{position:absolute;inset:2px;overflow:visible}
+  .checkbox svg path{fill:none;stroke:var(--bright);stroke-width:11;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:110;stroke-dashoffset:110}
   .checkbox.checked{border-color:transparent;background:transparent;cursor:default}
   .checkbox.checked svg path{transition:stroke-dashoffset .45s cubic-bezier(.6,0,.3,1);stroke-dashoffset:0}
   @keyframes spin{to{transform:rotate(360deg)}}
-  .robot-label{font-size:47px;font-weight:400;margin-left:30px;letter-spacing:-.5px;user-select:none;cursor:pointer}
-  .snowman-wrap{position:absolute;right:26px;bottom:44px;width:280px;height:204px}
-  .snowman{position:absolute;inset:0;width:100%;transform-origin:50% 95%}
-  .snowman.hop{animation:hop 1.3s cubic-bezier(.3,.6,.3,1) both}
-  @keyframes hop{
-    0%{transform:translateY(0) scale(1,1)}
-    12%{transform:translateY(4px) scale(1.04,.94)}
-    30%{transform:translateY(-34px) scale(.97,1.04) rotate(-4deg)}
-    46%{transform:translateY(0) scale(1.05,.95) rotate(3deg)}
-    58%{transform:translateY(-14px) rotate(-3deg)}
-    72%{transform:translateY(0) rotate(4deg)}
-    84%{transform:rotate(-2deg)}
-    100%{transform:none}
-  }
-  .flake{position:absolute;color:#9cc9ec;pointer-events:none;font-size:18px;animation:fall linear forwards}
-  @keyframes fall{from{transform:translate(0,-20px) rotate(0)}to{transform:translate(var(--dx),var(--dy)) rotate(260deg);opacity:0}}
-  .robot-hint{position:absolute;bottom:-56px;left:0;right:0;text-align:center;font-size:17px;color:#6a6a6a;opacity:0;transition:opacity .4s}
+  .robot-label{font-weight:500;font-size:40px;letter-spacing:-.2px;color:#0b0a2a;margin-left:24px;user-select:none;cursor:pointer}
+  .robot-hint{position:absolute;left:0;width:473px;top:calc(50% + 100px);text-align:center;font-size:22px;color:#5b5f6e;opacity:0;transition:opacity .5s}
+  .mob .robot-hint{width:100%;top:auto;bottom:-70px;font-size:30px}
   .robot-hint.show{opacity:1}
 
-  /* screen 2: captcha */
-  .captcha{
-    margin-top:96px;
-    width:608px;background:#f4f3f1;
-    border:1.5px solid #8b8b8b;box-shadow:0 2px 6px rgba(0,0,0,.06);
-    padding:9px;
+  /* the snowman: layered so he can come to life */
+  .snow-wrap{width:400px;height:360px;flex:none;position:relative;cursor:pointer}
+  .mob .snow-wrap{order:-1;zoom:1.15}
+  .snowman{position:absolute;inset:0}
+  .snowman img,.snowman svg{position:absolute;left:0;top:0;width:400px;height:360px;pointer-events:none}
+  .rig,.head,.arm-l,.arm-r,.lines{position:absolute;inset:0}
+  .rig{transform-origin:205px 345px;animation:breathe 3.2s ease-in-out infinite}
+  .head{transform-origin:207px 172px;animation:nod 4.4s ease-in-out infinite}
+  .arm-l{transform-origin:119px 210px;animation:idleL 3s ease-in-out infinite}
+  .arm-r{transform-origin:290px 204px;animation:idleR 2.6s ease-in-out infinite}
+  .lines{transform-origin:150px 80px;animation:pulse 1.8s ease-in-out infinite}
+  .lid{fill:#f6eee7;transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0);animation:blink 4.6s infinite}
+  @keyframes breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.008,1.018)}}
+  @keyframes nod{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2.5deg)}}
+  @keyframes idleL{0%,100%{transform:rotate(0)}50%{transform:rotate(6deg)}}
+  @keyframes idleR{0%,100%{transform:rotate(0)}50%{transform:rotate(-7deg)}}
+  @keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.88);opacity:.55}}
+  @keyframes blink{0%,93%,100%{transform:scaleY(0)}95.5%{transform:scaleY(1.1)}}
+
+  /* comes to life: hop, wave both arms, bob his head, a happy wiggle */
+  .snowman.alive .rig{animation:alive 2s cubic-bezier(.3,.6,.3,1) both}
+  .snowman.alive .head{animation:headBob 2s ease-in-out both}
+  .snowman.alive .arm-l{animation:waveL .5s ease-in-out 4 alternate both}
+  .snowman.alive .arm-r{animation:waveR .5s ease-in-out .12s 4 alternate both}
+  .snowman.alive .lines{animation:burst .6s ease-out 3}
+  .snowman.alive .lid{animation:none;transform:scaleY(0)}
+  @keyframes alive{
+    0%{transform:none}
+    10%{transform:scale(1.04,.93)}
+    24%{transform:scale(.98,1.06)}
+    36%{transform:scale(1.02,.97) rotate(-2deg)}
+    50%{transform:scale(1,1.03) rotate(2deg)}
+    64%{transform:scale(1.02,.98) rotate(-1.5deg)}
+    78%{transform:scale(1,1.02) rotate(1.5deg)}
+    100%{transform:none}
   }
-  .cap-head{background:var(--blue);color:#fff;padding:24px 28px 22px;height:134px}
-  .cap-head p{font-size:24px;font-weight:400;line-height:1.2}
-  .cap-head h2{font-size:47px;font-weight:800;font-style:italic;line-height:1.05;letter-spacing:-.5px}
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:14px 9px 18px}
-  .tile{
-    position:relative;height:134px;border:2px solid #222;background:#f2f1ee;
-    cursor:pointer;outline:none;overflow:hidden;
-    transition:background .2s, border-color .2s, transform .18s cubic-bezier(.3,1.6,.5,1);
+  @keyframes headBob{
+    0%{transform:none}
+    18%{transform:rotate(-9deg)}
+    34%{transform:rotate(9deg)}
+    50%{transform:rotate(-8deg)}
+    66%{transform:rotate(7deg)}
+    82%{transform:rotate(-3deg)}
+    100%{transform:none}
   }
-  .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;transition:transform .2s}
-  .tile:hover img{transform:scale(1.035)}
-  .tile:focus-visible{box-shadow:0 0 0 3px #fff, 0 0 0 6px var(--flame)}
-  .tile:active{transform:scale(.96)}
-  .tile.selected{background:var(--tile-sel);border:3px solid var(--tile-border)}
-  .tile.selected img{transform:scale(.92)}
-  .tile .tick{
-    position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:50%;
-    background:#1d7fd8;display:grid;place-items:center;
-    transform:scale(0);transition:transform .25s cubic-bezier(.3,1.7,.5,1);
-    box-shadow:0 0 0 2px #fff;
+  @keyframes waveL{from{transform:rotate(-14deg)}to{transform:rotate(26deg)}}
+  @keyframes waveR{from{transform:rotate(14deg)}to{transform:rotate(-28deg)}}
+  @keyframes burst{0%{transform:scale(.6);opacity:0}40%{transform:scale(1.35);opacity:1}100%{transform:scale(1.1);opacity:.9}}
+  .puff{position:absolute;border-radius:50%;background:#fff;box-shadow:0 0 0 2px rgba(11,22,54,.08);pointer-events:none;animation:puff .9s ease-out forwards}
+  @keyframes puff{from{transform:translate(0,0) scale(.4);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(1);opacity:0}}
+  .flake{position:absolute;color:#7fb6ea;pointer-events:none;animation:fall linear forwards}
+  @keyframes fall{from{transform:translate(0,0) rotate(0)}to{transform:translate(var(--dx),var(--dy)) rotate(240deg);opacity:0}}
+
+  /* ===== screen 2: captcha ===== */
+  .captcha-wrap{position:relative;margin-top:4px}
+  .mob .captcha-wrap{margin-top:0}
+  .captcha{width:760px;border:3px solid #0c0a19;border-radius:24px;overflow:hidden;background:#f6eee3}
+  .mob .captcha{zoom:1.045}
+  .cap-head{background:var(--blue);height:140px;padding:26px 0 0 57px;color:#fff}
+  .cap-head p{font-size:29px;font-weight:400;line-height:1.2;letter-spacing:.1px}
+  .cap-head h2{font-size:59px;font-weight:800;font-style:italic;line-height:1.08;letter-spacing:-.6px;margin-top:-4px}
+  .grid{display:grid;grid-template-columns:repeat(3,219px);grid-auto-rows:164px;gap:9px 12px;padding:11px 0 16px 38px}
+  .tile{position:relative;border-radius:15px;cursor:pointer;outline:none;
+    transition:transform .2s cubic-bezier(.3,1.6,.5,1), box-shadow .2s;-webkit-tap-highlight-color:transparent}
+  .tile img{position:absolute;inset:0;width:100%;height:100%;border-radius:15px;object-fit:fill;pointer-events:none}
+  .tile:hover{transform:scale(1.025)}
+  .tile:focus-visible{box-shadow:0 0 0 4px #fff,0 0 0 8px var(--flame)}
+  .tile.selected{transform:scale(.965);box-shadow:0 0 0 3px #f6eee3,0 0 0 7px var(--ring)}
+  .tile .cb{
+    position:absolute;right:8px;bottom:9px;width:38px;height:38px;border-radius:9px;
+    background:#fbf7f1;box-shadow:0 0 0 3px #1b1b28;display:grid;place-items:center;
+    transition:background .15s;
   }
-  .tile.selected .tick{transform:scale(1)}
-  .tick svg{width:18px;height:18px}
-  .tile.shake{animation:shake .4s}
-  @keyframes shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
-  .cap-msg{
-    font-size:15px;color:#c0392b;padding:0 12px;height:0;overflow:hidden;
-    transition:height .25s;
-  }
-  .cap-msg.show{height:30px}
-  .cap-msg.fun{color:#1d6fc0}
-  .cap-foot{
-    border-top:1.5px solid #9a9a9a;margin:0 -9px -9px;padding:14px 18px 14px 32px;
-    display:flex;align-items:center;gap:14px;background:#f4f3f1;
-  }
-  .icon-btn{width:34px;height:34px;border:none;background:none;cursor:pointer;display:grid;place-items:center;border-radius:50%;transition:background .2s}
-  .icon-btn:hover{background:#0001}
-  .icon-btn svg{width:28px;height:28px}
-  .brandmark{margin-left:auto;display:flex;flex-direction:column;align-items:center;gap:2px;margin-right:10px;font-size:10px;color:#555;user-select:none}
-  .brandmark svg{width:38px;height:38px}
-  .verify{
-    width:170px;height:52px;border:none;background:var(--blue);color:#fff;
-    font:500 22px "Poppins",sans-serif;cursor:pointer;position:relative;
-    transition:filter .2s, transform .1s;
-  }
-  .verify:hover{filter:brightness(1.1)}
+  .tile .cb svg{width:26px;height:26px;opacity:0;transform:scale(.4);transition:transform .25s cubic-bezier(.3,1.8,.5,1),opacity .15s}
+  .tile.selected .cb{background:#0054c4;box-shadow:inset 0 0 0 3px #fff,0 0 0 2.5px #10183a}
+  .tile.selected .cb svg{opacity:1;transform:none}
+  .tile.shake{animation:shake .45s}
+  @keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+  .cap-msg{font-size:21px;color:#b3261e;padding:0 40px;height:0;overflow:hidden;transition:height .25s}
+  .cap-msg.show{height:34px}
+  .cap-foot{border-top:2px solid #8d8d8d;height:84px;display:flex;align-items:center;padding:0 28px 0 38px}
+  .icon-btn{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;transition:background .2s}
+  .icon-btn:hover{background:rgba(0,0,0,.06)}
+  .icon-btn svg{width:40px;height:40px}
+  .sep{width:3px;height:36px;background:#1b1b28;margin:0 12px;border-radius:2px}
+  .badge{margin-left:auto;margin-right:26px;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:11px;color:#8a8f98;user-select:none}
+  .badge svg{width:42px;height:42px}
+  .verify{width:203px;height:53px;border-radius:12px;background:var(--btn);color:#fff;font-weight:600;font-size:30px;position:relative;transition:filter .2s,transform .1s}
+  .verify:hover{filter:brightness(1.12)}
   .verify:active{transform:scale(.97)}
   .verify.loading{color:transparent;pointer-events:none}
-  .verify.loading::after{content:"";position:absolute;left:50%;top:50%;width:24px;height:24px;margin:-12px;border:3px solid #fff;border-top-color:transparent;border-radius:50%;animation:spin .7s linear infinite}
-  .tooltip{
-    position:absolute;bottom:72px;left:20px;background:var(--ink);color:#fff;font-size:14px;
-    padding:10px 14px;border-radius:8px;width:260px;opacity:0;transform:translateY(6px);pointer-events:none;transition:.25s;
-  }
-  .tooltip.show{opacity:1;transform:none}
-  .captcha-wrap{position:relative}
+  .verify.loading::after{content:"";position:absolute;left:50%;top:50%;width:28px;height:28px;margin:-14px;border:4px solid #fff;border-top-color:transparent;border-radius:50%;animation:spin .7s linear infinite}
 
-  /* screen 3: final card */
-  .final-card{
-    margin-top:116px;
-    width:710px;height:720px;border:2.5px solid var(--ink);border-radius:30px;
-    background:rgba(244,242,238,.6);
-    display:flex;flex-direction:column;align-items:center;
-    padding-top:6px;position:relative;
+  /* try again */
+  .dim{position:absolute;inset:-2px;background:rgba(13,35,71,.24);opacity:0;visibility:hidden;transition:opacity .35s, visibility 0s .35s;z-index:50}
+  .dim.show{opacity:1;visibility:visible;transition:opacity .35s}
+  .modal{
+    position:absolute;left:50%;width:934px;margin-left:-467px;z-index:60;
+    background:#fefaee;border:4px solid #112445;border-radius:30px;
+    box-shadow:0 16px 0 -3px rgba(60,66,80,.32);
+    padding:36px 40px 38px;text-align:center;
+    opacity:0;visibility:hidden;transform:scale(.85) translateY(20px);
+    transition:opacity .25s, transform .35s cubic-bezier(.3,1.5,.5,1), visibility 0s .35s;
   }
-  .hearth{position:relative;width:590px;height:372px}
-  .hearth > img{position:absolute;inset:0;width:100%}
-  .glow{
-    position:absolute;left:296px;top:300px;width:220px;height:170px;margin:-85px 0 0 -110px;
-    background:radial-gradient(closest-side, rgba(42,155,224,.35), rgba(42,155,224,0));
-    animation:glow 2.2s ease-in-out infinite;pointer-events:none;
-  }
-  @keyframes glow{0%,100%{opacity:.7;transform:scale(1)}50%{opacity:1;transform:scale(1.12)}}
-  .fire{position:absolute;left:262px;top:202px;width:72px;height:118px;overflow:visible;pointer-events:none}
-  .fire .outer{transform-origin:36px 116px;animation:flick 1.6s ease-in-out infinite}
-  .fire .inner{transform-origin:36px 116px;animation:flick 1.1s ease-in-out infinite reverse}
-  @keyframes flick{
-    0%,100%{transform:scale(1,1) skewX(0)}
-    25%{transform:scale(1.04,.95) skewX(-3deg)}
-    50%{transform:scale(.97,1.06) skewX(2deg)}
-    75%{transform:scale(1.02,.98) skewX(-1deg)}
-  }
-  .spark{position:absolute;width:5px;height:5px;border-radius:50%;background:var(--flame);pointer-events:none;animation:rise linear forwards}
-  @keyframes rise{from{transform:translate(0,0) scale(1);opacity:1}to{transform:translate(var(--dx),-120px) scale(.2);opacity:0}}
-  .twinkle{position:absolute;pointer-events:none;width:44px;height:44px;margin:-22px;border-radius:50%;
-    background:radial-gradient(closest-side, rgba(255,255,255,.95), rgba(255,255,255,0));animation:tw 3s ease-in-out infinite}
-  @keyframes tw{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:.9;transform:scale(1)}}
-  .final-card h1{
-    font-weight:400;font-size:48.5px;line-height:1.1;text-align:center;letter-spacing:-.3px;margin-top:28px;
-  }
-  .final-card h1 em{font-weight:800;font-style:italic;color:var(--flame);display:inline-block}
-  .screen.active .final-card h1 em{animation:pop .8s cubic-bezier(.3,1.7,.5,1) 1s both}
-  @keyframes pop{from{transform:scale(.4) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
-  .final-card hr{width:580px;border:none;border-top:1.5px solid #444;margin:26px 0 22px}
-  .final-card p{font-family:"Zilla Slab",Georgia,serif;font-style:italic;font-weight:300;font-size:33px;line-height:1.25;text-align:center;letter-spacing:.6px}
+  .mob .modal{width:847px;margin-left:-423px;padding:34px 30px 34px}
+  .modal.show{opacity:1;visibility:visible;transform:none;transition:opacity .25s, transform .45s cubic-bezier(.3,1.5,.5,1)}
+  .modal h3{font-weight:800;font-size:62px;line-height:1.06;color:var(--ink);letter-spacing:-.5px}
+  .mob .modal h3{font-size:49px}
+  .modal p{font-family:"Lato",sans-serif;font-size:32px;line-height:1.32;color:var(--ink);margin-top:22px}
+  .mob .modal p{font-size:28px;margin-top:20px}
+  .try{margin-top:24px;width:353px;height:74px;border-radius:20px;background:#006bcb;color:#fff;font-family:"Lato",sans-serif;font-weight:700;font-size:36px;transition:filter .2s,transform .1s}
+  .mob .try{width:322px;height:66px;font-size:32px;border-radius:18px}
+  .try:hover{filter:brightness(1.12)}
+  .try:active{transform:scale(.97)}
+
+  /* ===== screen 3: final ===== */
+  .final{display:flex;flex-direction:column;align-items:center;text-align:center;margin-top:24px}
+  .final h1{font-weight:800;font-size:80px;line-height:1.06;letter-spacing:-.4px;color:#001a43}
+  .mob .final h1{font-size:90px;line-height:1.16;max-width:760px}
+  .joy{position:relative;display:inline-block}
+  .joy i{position:absolute;left:4px;right:2px;bottom:-26px;height:10px;border-radius:6px;background:#037aed;transform-origin:0 50%;transform:scaleX(0)}
+  .mob .joy i{bottom:-30px;height:11px}
+  .screen.active .joy i{transition:transform .6s cubic-bezier(.6,0,.2,1) 1s;transform:scaleX(1)}
+  .final p{font-family:"Zilla Slab",Georgia,serif;font-style:italic;font-weight:400;font-size:40px;line-height:1.17;letter-spacing:.9px;color:#373c4e;margin-top:58px}
+  .mob .final p{font-size:49px;line-height:1.3;margin-top:84px}
+  .final .m{display:none}
+  .mob .final .m{display:inline}
+  .mob .final .d{display:none}
+  .final br.d{display:inline}
+  .mob .final br.d{display:none}
+  .treats{width:685px;margin-top:84px;transform-origin:50% 100%}
+  .mob .treats{width:740px;margin-top:170px}
+  .screen.active .treats{animation:treats 1s cubic-bezier(.3,1.5,.5,1) .7s both, bob 3.6s ease-in-out 1.8s infinite}
+  @keyframes treats{from{transform:translateY(40px) scale(.9);opacity:0}to{transform:none;opacity:1}}
+  @keyframes bob{0%,100%{transform:none}50%{transform:translateY(-6px)}}
   .replay{
-    position:absolute;bottom:16px;right:24px;
-    background:none;border:none;font:400 14px "Poppins",sans-serif;color:#888;cursor:pointer;
-    text-decoration:underline;text-underline-offset:4px;
+    margin-top:36px;height:52px;padding:0 34px 0 26px;border-radius:26px;background:#0261e1;color:#fff;
+    font-weight:600;font-size:26px;display:inline-flex;align-items:center;gap:14px;transition:filter .2s,transform .1s;
   }
-  .replay:hover{color:var(--ink)}
-  .joys{position:absolute;bottom:-48px;left:0;right:0;display:none}
-
-  /* final stagger */
-  .screen .reveal{opacity:0;transform:translateY(14px)}
+  .mob .replay{height:60px;font-size:29px;margin-top:60px;padding:0 40px 0 32px}
+  .replay:hover{filter:brightness(1.12)}
+  .replay svg{width:32px;height:32px}
+  .screen .reveal{opacity:0;transform:translateY(18px)}
   .screen.active .reveal{animation:up .8s cubic-bezier(.2,.8,.2,1) both}
   @keyframes up{to{opacity:1;transform:none}}
+  .snowfall{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+  .snowfall i{position:absolute;top:-14px;border-radius:50%;animation:drift linear infinite}
+  @keyframes drift{to{transform:translate(var(--dx),2400px)}}
 
-  /* falling snow on final screen */
-  .snowfall{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-  .snowfall i{position:absolute;top:-10px;border-radius:50%;background:#fff;box-shadow:0 0 3px #7fb6e3;animation:drift linear infinite}
-  @keyframes drift{to{transform:translate(var(--dx),2200px)}}
-
-  /* ---------- portrait / phones ---------- */
-  .portrait .browser{inset:12px 10px;border-radius:22px}
-  .portrait .bar{padding:0 18px 0 22px}
-  .portrait .url{margin-left:24px}
-  .portrait .pine.tl{width:250px}
-  .portrait .pine.br{width:190px}
-  .portrait .holly{width:220px}
-  .portrait .logo{top:26px}
-  .portrait .screen{align-items:center;padding:118px 0 34px}
-
-  .portrait .robot-card{
-    margin-top:0;width:calc(100% - 56px);max-width:600px;height:auto;
-    flex-direction:column;align-items:center;padding:34px 30px 52px;border-radius:34px;
-  }
-  .portrait .snowman-wrap{position:relative;right:auto;bottom:auto;width:340px;height:247px;margin-bottom:22px;order:-1}
-  .robot-row{display:contents}
-  .portrait .robot-row{display:flex;align-items:center}
-  .portrait .checkbox{width:88px;height:88px}
-  .portrait .robot-label{font-size:52px}
-  .portrait .robot-hint{bottom:-46px;font-size:20px}
-
-  .portrait .captcha-wrap{width:100%;display:flex;justify-content:center}
-  .portrait .captcha{margin-top:0;width:calc(100% - 22px);max-width:640px}
-  .portrait .cap-head{height:auto;padding:26px 26px 24px}
-  .portrait .cap-head p{font-size:26px}
-  .portrait .cap-head h2{font-size:54px}
-  .portrait .grid{gap:9px;padding:12px 0 14px}
-  .portrait .tile{height:auto;aspect-ratio:1/.92}
-  .portrait .tile .tick{width:38px;height:38px}
-  .portrait .tile .tick svg{width:22px;height:22px}
-  .portrait .cap-msg{font-size:19px;padding:0 4px}
-  .portrait .cap-msg.show{height:36px}
-  .portrait .cap-foot{padding:16px 16px 16px 22px}
-  .portrait .icon-btn{width:46px;height:46px}
-  .portrait .icon-btn svg{width:32px;height:32px}
-  .portrait .verify{width:180px;height:62px;font-size:25px}
-  .portrait .tooltip{width:320px;font-size:17px;bottom:92px;left:30px}
-
-  .portrait .final-card{margin-top:0;width:calc(100% - 40px);max-width:640px;height:auto;padding:4px 0 64px;border-radius:30px}
-  .portrait .hearth{zoom:.95}
-  .portrait .final-card h1{font-size:50px;margin-top:24px}
-  .portrait .final-card hr{width:calc(100% - 70px)}
-  .portrait .final-card p{font-size:31px}
-  .portrait .replay{font-size:18px;right:28px;bottom:20px}
-
-  /* short landscape screens (phones on their side) */
-  .short .logo{top:12px;transform:translateX(-50%) scale(.75);transform-origin:50% 0}
-  .short .screen{padding-top:60px}
-  .short .robot-card,.short .captcha,.short .final-card{margin-top:0}
-
-  /* no sticky hover effects on touch screens */
   @media (hover:none){
-    .tile:hover img{transform:none}
-    .tile.selected img{transform:scale(.92)}
+    .tile:hover{transform:none}
+    .tile.selected{transform:scale(.965)}
     .checkbox:hover{transform:none}
   }
   @media (prefers-reduced-motion: reduce){
@@ -311,151 +250,121 @@
 </head>
 <body>
 <div id="viewport"><div id="stage">
-  <div class="browser">
-    <div class="bar">
-      <div class="dots"><i></i><i></i><i></i></div>
-      <div class="url"></div>
-      <svg class="star" viewBox="0 0 24 24"><path d="M12 2.8l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.6l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z" fill="none" stroke="#1b1b1b" stroke-width="1.8" stroke-linejoin="round"/></svg>
-    </div>
+  <div class="snowfall" id="snowfall" aria-hidden="true"></div>
+  <img class="pine tl" src="assets/pine-tl.png" alt="">
+  <img class="pine br" src="assets/pine-br.png" alt="">
 
-    <img class="pine tl" src="assets/pine-tl-green.png" alt="">
-    <img class="pine br" src="assets/pine-br-green.png" alt="">
-    <img class="holly tr" src="assets/holly-tr.svg" alt="">
-    <img class="holly bl" src="assets/holly-bl.svg" alt="">
-
-    <div class="content">
-      <div class="logo" aria-label="Ignited">
-        <img src="assets/logo.png" alt="Ignited">
-        <svg class="mini-flame" viewBox="0 0 44 100" aria-hidden="true">
-          <use href="#flameShape" fill="#2a9be0" class="mini"/>
-        </svg>
-      </div>
-
-      <!-- SCREEN 1 -->
-      <section class="screen active" id="s-robot" aria-label="Verify you are human">
-        <div class="robot-card">
-          <div class="robot-row">
-          <div class="checkbox" id="robotBox" role="checkbox" aria-checked="false" tabindex="0" aria-labelledby="robotLabel">
-            <div class="spin"></div>
-            <svg viewBox="0 0 80 80"><path d="M14 42 L33 60 L68 18"/></svg>
-          </div>
-          <label class="robot-label" id="robotLabel">I’m not a robot</label>
-          </div>
-          <div class="snowman-wrap" id="snowWrap">
-            <img class="snowman" id="snowman" src="assets/snowman-blue.png" alt="">
-          </div>
-          <div class="robot-hint" id="robotHint">Verified human. Checking your holiday spirit…</div>
-        </div>
-      </section>
-
-      <!-- SCREEN 2 -->
-      <section class="screen" id="s-captcha" aria-label="Select things that bring you joy">
-        <div class="captcha-wrap">
-          <div class="captcha">
-            <div class="cap-head">
-              <p>Select all images of things that</p>
-              <h2>bring you joy</h2>
-            </div>
-            <div class="grid" id="grid" role="group" aria-label="Images"></div>
-            <div class="cap-msg" id="capMsg" aria-live="polite"></div>
-            <div class="cap-foot">
-              <button class="icon-btn" id="btnReload" title="Start over" aria-label="Clear selections">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></svg>
-              </button>
-              <button class="icon-btn" id="btnAudio" title="Play a holiday chime" aria-label="Play a holiday chime">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2" stroke-linecap="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="7" rx="1.5" fill="#222"/><rect x="16.5" y="14" width="4.5" height="7" rx="1.5" fill="#222"/></svg>
-              </button>
-              <button class="icon-btn" id="btnInfo" title="What is this?" aria-label="What is this?">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.5" r=".6" fill="#222"/></svg>
-              </button>
-              <div class="brandmark" aria-hidden="true">
-                <svg viewBox="0 0 40 40">
-                  <path d="M20 5a15 15 0 0 1 14.6 11.5" stroke="#1d6fd0" stroke-width="5" fill="none"/>
-                  <path d="M37 13l-1.5 8-6.5-4.5z" fill="#1d6fd0"/>
-                  <path d="M35 20a15 15 0 0 1-15 15" stroke="#8a8f98" stroke-width="5" fill="none"/>
-                  <path d="M20 35A15 15 0 0 1 5.4 23.5" stroke="#4b8be8" stroke-width="5" fill="none"/>
-                  <path d="M3 27l1.5-8 6.5 4.5z" fill="#4b8be8"/>
-                </svg>
-                joyCAPTCHA
-              </div>
-              <button class="verify" id="btnVerify">Verify</button>
-            </div>
-          </div>
-          <div class="tooltip" id="tip">No robots here, just good vibes. Pick everything that makes your season merry, then hit Verify.</div>
-        </div>
-      </section>
-
-      <!-- SCREEN 3 -->
-      <section class="screen" id="s-final" aria-label="Happy holidays">
-        <div class="snowfall" id="snowfall"></div>
-        <div class="final-card">
-          <div class="hearth reveal" style="animation-delay:.2s">
-            <div class="glow"></div>
-            <img src="assets/fireplace.png" alt="A cozy fireplace with candles, gifts and stockings">
-            <svg class="fire" viewBox="0 0 72 118" aria-hidden="true">
-              <g class="outer">
-                <path fill="#2a9be0">
-                  <animate attributeName="d" dur="1.8s" repeatCount="indefinite" calcMode="spline"
-                    keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" keyTimes="0;.33;.66;1"
-                    values="M36 116C22 116 15 107 15 97C15 87 23 82 24 74C25 64 17 58 19 44C21 30 30 22 30 6C36 14 40 22 36 34C33 42 35 52 42 52C47 52 49 46 48 40C54 48 55 58 50 68C47 75 57 82 57 96C57 107 50 116 36 116Z;
-                            M36 116C22 116 14 107 14 96C14 86 22 81 23 73C24 62 15 56 18 42C21 27 31 19 27 2C37 12 42 22 38 34C35 43 36 51 43 51C48 51 51 44 51 37C56 47 56 58 51 68C48 75 58 83 58 96C58 107 50 116 36 116Z;
-                            M36 116C22 116 16 107 16 97C16 87 24 82 25 74C26 65 19 59 21 45C23 31 31 24 33 8C38 17 41 25 37 36C34 44 36 53 43 53C47 53 48 48 46 43C53 50 54 59 49 69C46 76 56 82 56 96C56 107 50 116 36 116Z;
-                            M36 116C22 116 15 107 15 97C15 87 23 82 24 74C25 64 17 58 19 44C21 30 30 22 30 6C36 14 40 22 36 34C33 42 35 52 42 52C47 52 49 46 48 40C54 48 55 58 50 68C47 75 57 82 57 96C57 107 50 116 36 116Z"/>
-                </path>
-              </g>
-              <g class="inner" opacity=".55">
-                <path fill="#9fd4f5">
-                  <animate attributeName="d" dur="1.3s" repeatCount="indefinite"
-                    values="M36 112C28 112 24 106 24 100C24 92 31 88 31 80C31 74 34 70 36 66C38 74 46 80 46 92C46 104 42 112 36 112Z;
-                            M36 112C28 112 23 106 23 99C23 91 30 87 31 78C31 72 33 67 35 62C39 71 47 79 47 91C47 104 42 112 36 112Z;
-                            M36 112C28 112 24 106 24 100C24 92 31 88 31 80C31 74 34 70 36 66C38 74 46 80 46 92C46 104 42 112 36 112Z"/>
-                </path>
-              </g>
-            </svg>
-          </div>
-          <h1 class="reveal" style="animation-delay:.55s">Wishing you more of<br>what brings you <em>joy</em>.</h1>
-          <hr class="reveal" style="animation-delay:.75s">
-          <p class="reveal" style="animation-delay:.9s">Warmest wishes for a happy,<br>healthy &amp; inspiring season ahead.</p>
-          <button class="replay reveal" id="btnReplay" style="animation-delay:1.6s">↺ Play again</button>
-        </div>
-      </section>
-    </div>
+  <div class="logo" role="img" aria-label="Ignited">
+    <img src="assets/logo-word.png" alt="">
+    <svg viewBox="0 0 44 100" aria-hidden="true"><path fill="#2a9be0" d="M22 100C10 100 4 92 4 83C4 74 12 70 13 63C14 54 7 49 9 37C11 25 18 18 18 4C24 11 27 18 24 29C22 36 23 44 29 44C33 44 35 39 34 34C39 40 40 49 36 57C34 63 41 69 41 82C41 92 34 100 22 100Z"/></svg>
   </div>
-</div>
 
-</div><!-- /viewport -->
-<!-- shared flame shape (logo) -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <path id="flameShape" d="M22 100C10 100 4 92 4 83C4 74 12 70 13 63C14 54 7 49 9 37C11 25 18 18 18 4C24 11 27 18 24 29C22 36 23 44 29 44C33 44 35 39 34 34C39 40 40 49 36 57C34 63 41 69 41 82C41 92 34 100 22 100Z"/>
-  </defs>
-</svg>
+  <!-- SCREEN 1: I'm not a robot -->
+  <section class="screen active" id="s-robot" aria-label="Verify you are human">
+    <div class="robot">
+      <div class="robot-box">
+        <div class="checkbox" id="robotBox" role="checkbox" aria-checked="false" tabindex="0" aria-labelledby="robotLabel">
+          <div class="spin"></div>
+          <svg viewBox="0 0 80 80"><path d="M14 42 L33 60 L68 18"/></svg>
+        </div>
+        <label class="robot-label" id="robotLabel">I’m not a robot</label>
+      </div>
+      <div class="snow-wrap" id="snowWrap" title="Say hi!">
+        <div class="snowman" id="snowman" aria-hidden="true">
+          <div class="rig">
+            <img src="assets/snow-body.png" alt="">
+            <div class="arm-l"><img src="assets/snow-arm-l.png" alt=""></div>
+            <div class="arm-r"><img src="assets/snow-arm-r.png" alt=""></div>
+            <div class="head">
+              <img src="assets/snow-head.png" alt="">
+              <svg viewBox="0 0 400 360"><ellipse class="lid" cx="178" cy="96.5" rx="8" ry="8"/><ellipse class="lid" cx="212.5" cy="101" rx="8" ry="8"/></svg>
+            </div>
+            <div class="lines"><img src="assets/snow-lines.png" alt=""></div>
+          </div>
+          <img src="assets/snow-front.png" alt="">
+        </div>
+      </div>
+      <div class="robot-hint" id="robotHint">Verified human. Checking your holiday spirit…</div>
+    </div>
+  </section>
+
+  <!-- SCREEN 2: select the things that bring you joy -->
+  <section class="screen" id="s-captcha" aria-label="Select things that bring you joy">
+    <div class="captcha-wrap">
+      <div class="captcha" id="captcha">
+        <div class="cap-head">
+          <p>Select all images of things that</p>
+          <h2>bring you joy</h2>
+        </div>
+        <div class="grid" id="grid" role="group" aria-label="Images"></div>
+        <div class="cap-msg" id="capMsg" aria-live="polite"></div>
+        <div class="cap-foot">
+          <button class="icon-btn" id="btnReload" title="Start over" aria-label="Clear selections">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#1b1b28" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v4.5H15"/></svg>
+          </button>
+          <span class="sep"></span>
+          <button class="icon-btn" id="btnAudio" title="Play a holiday chime" aria-label="Play a holiday chime">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#1b1b28" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+          </button>
+          <div class="badge" aria-hidden="true">
+            <svg viewBox="0 0 40 40">
+              <path d="M20 5a15 15 0 0 1 14.6 11.5" stroke="#1d6fd0" stroke-width="5" fill="none"/>
+              <path d="M37 13l-1.5 8-6.5-4.5z" fill="#1d6fd0"/>
+              <path d="M35 20a15 15 0 0 1-15 15" stroke="#9aa0a8" stroke-width="5" fill="none"/>
+              <path d="M20 35A15 15 0 0 1 5.4 23.5" stroke="#4b8be8" stroke-width="5" fill="none"/>
+              <path d="M3 27l1.5-8 6.5 4.5z" fill="#4b8be8"/>
+            </svg>
+            joyCAPTCHA
+          </div>
+          <button class="verify" id="btnVerify">Verify</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: final card -->
+  <section class="screen" id="s-final" aria-label="Happy holidays">
+    <div class="final">
+      <h1 class="reveal" style="animation-delay:.25s">Wishing you more of<br class="d"> what brings you <span class="joy">joy.<i></i></span></h1>
+      <p class="reveal" style="animation-delay:.5s"><span class="d">Warmest wishes for a happy,<br>healthy &amp; inspiring season ahead.</span><span class="m">Warmest wishes<br>for a happy, healthy<br>&amp; inspiring season ahead.</span></p>
+      <img class="treats" src="assets/treats.png" alt="Hot cocoa, a gift, a snow globe and a gingerbread cookie">
+      <button class="replay reveal" id="btnReplay" style="animation-delay:1.3s">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v4.5H15"/></svg>
+        Play again
+      </button>
+    </div>
+  </section>
+
+  <!-- try again -->
+  <div class="dim" id="dim"></div>
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h3 id="modalTitle">A little more joy,<br>a little less chaos!</h3>
+    <p>Looks like some holiday stress snuck in.<br>Give it another go!</p>
+    <button class="try" id="btnTry">Try again</button>
+  </div>
+</div></div>
 
 <script>
 (() => {
-  /* ---------- fit stage to viewport ---------- */
-  const stage = document.getElementById('stage');
+  const $ = id => document.getElementById(id);
+  const stage = $('stage');
+  let scale = 1;
+
+  /* ---------- fit the design canvas to the screen ---------- */
   function fit(){
     const vw = document.documentElement.clientWidth, vh = document.documentElement.clientHeight;
-    const portrait = vw / vh < 1.05;
-    const short = !portrait && vh < 620;            // phone held sideways
+    const mob = vw / vh < 0.85;
     let W, H;
-    if (portrait){
-      W = vw < 560 ? 640 : 760;                       // phone vs. tablet
-      H = Math.min(2000, Math.max(1080, W * vh / vw));
-    } else {
-      H = short ? 880 : 1024;
-      W = Math.min(2100, Math.max(1536, H * vw / vh)); // fill wide screens edge to edge
-    }
+    if (mob){ W = 921; H = Math.min(2300, Math.max(1450, W * vh / vw)); }
+    else    { H = 1125; W = Math.min(2800, Math.max(1500, H * vw / vh)); }
     stage.style.width = W + 'px'; stage.style.height = H + 'px';
-    document.body.classList.toggle('portrait', portrait);
-    document.body.classList.toggle('short', short);
-    const s = Math.min(vw / W, vh / H);
-    stage.style.transform = `translate(-50%,-50%) scale(${s})`;
+    stage.classList.toggle('mob', mob);
+    scale = Math.min(vw / W, vh / H);
+    stage.style.transform = `translate(-50%,-50%) scale(${scale})`;
+    if (modal.classList.contains('show')) placeModal();
   }
-  addEventListener('resize', fit); fit();
 
-  const $ = id => document.getElementById(id);
+  /* ---------- screens ---------- */
   const screens = { robot:$('s-robot'), captcha:$('s-captcha'), final:$('s-final') };
   let current = 'robot';
   function go(name){
@@ -464,41 +373,52 @@
     setTimeout(() => from.classList.remove('leaving'), 700);
     to.classList.add('active');
     current = name;
-    if (name === 'final') startFinal(); else stopFinal();
+    if (name === 'final') letItSnow(true); else letItSnow(false);
   }
 
   /* ---------- tiny WebAudio chimes ---------- */
   let ctx;
-  function tone(freq, t0=0, dur=.5, vol=.12){
+  function tone(freq, t0=0, dur=.5, vol=.1){
     try{
       ctx = ctx || new (window.AudioContext||window.webkitAudioContext)();
-      const t = ctx.currentTime + t0;
-      const o = ctx.createOscillator(), g = ctx.createGain();
+      const t = ctx.currentTime + t0, o = ctx.createOscillator(), g = ctx.createGain();
       o.type = 'sine'; o.frequency.value = freq;
-      g.gain.setValueAtTime(0, t);
-      g.gain.linearRampToValueAtTime(vol, t + .01);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .01);
       g.gain.exponentialRampToValueAtTime(.0001, t + dur);
       o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + dur + .05);
     }catch(e){}
   }
-  const chime = () => [784, 988, 1175, 1568].forEach((f,i) => tone(f, i*.11, .9, .09));
+  const chime = () => [784, 988, 1175, 1568].forEach((f,i) => tone(f, i*.11, .9, .08));
+  const jingle = () => [659, 784, 880, 1047, 1319].forEach((f,i) => tone(f, i*.09, .45, .07));
+  const oops = () => { tone(392, 0, .25, .08); tone(330, .14, .4, .08); };
 
   /* ---------- SCREEN 1 ---------- */
   const box = $('robotBox'), snowman = $('snowman'), wrap = $('snowWrap');
-  function snowBurst(){
-    for (let i = 0; i < 26; i++){
-      const f = document.createElement('span');
-      f.className = 'flake'; f.textContent = Math.random() < .5 ? '❄' : '•';
-      f.style.left = (40 + Math.random()*250) + 'px';
-      f.style.top = (-10 + Math.random()*40) + 'px';
-      f.style.fontSize = (10 + Math.random()*16) + 'px';
-      f.style.setProperty('--dx', (Math.random()*80-40) + 'px');
-      f.style.setProperty('--dy', (160 + Math.random()*90) + 'px');
-      f.style.animationDuration = (1.2 + Math.random()*1.2) + 's';
-      f.style.animationDelay = (Math.random()*.6) + 's';
-      wrap.appendChild(f);
-      setTimeout(() => f.remove(), 3200);
+  function puffs(){
+    for (let i = 0; i < 14; i++){
+      const p = document.createElement('i'); p.className = 'puff';
+      const s = 8 + Math.random()*14; p.style.width = p.style.height = s + 'px';
+      p.style.left = (120 + Math.random()*170) + 'px'; p.style.top = (300 + Math.random()*30) + 'px';
+      p.style.setProperty('--dx', (Math.random()*160 - 80) + 'px');
+      p.style.setProperty('--dy', (-20 - Math.random()*50) + 'px');
+      p.style.animationDelay = (Math.random()*.25) + 's';
+      wrap.appendChild(p); setTimeout(() => p.remove(), 1300);
     }
+    for (let i = 0; i < 18; i++){
+      const f = document.createElement('span'); f.className = 'flake'; f.textContent = Math.random() < .55 ? '❄' : '•';
+      f.style.left = (20 + Math.random()*360) + 'px'; f.style.top = (-30 + Math.random()*60) + 'px';
+      f.style.fontSize = (12 + Math.random()*16) + 'px';
+      f.style.setProperty('--dx', (Math.random()*60 - 30) + 'px');
+      f.style.setProperty('--dy', (200 + Math.random()*120) + 'px');
+      f.style.animationDuration = (1.4 + Math.random()*1.2) + 's';
+      f.style.animationDelay = (Math.random()*.5) + 's';
+      wrap.appendChild(f); setTimeout(() => f.remove(), 3400);
+    }
+  }
+  function cheer(){
+    snowman.classList.remove('alive'); void snowman.offsetWidth; snowman.classList.add('alive');
+    puffs();
+    clearTimeout(cheer.t); cheer.t = setTimeout(() => snowman.classList.remove('alive'), 2100);
   }
   function verifyHuman(){
     if (box.classList.contains('loading') || box.classList.contains('checked')) return;
@@ -506,124 +426,124 @@
     setTimeout(() => {
       box.classList.remove('loading'); box.classList.add('checked');
       box.setAttribute('aria-checked','true');
-      tone(1047, 0, .4, .1); tone(1568, .08, .6, .08);
-      snowman.classList.remove('hop'); void snowman.offsetWidth; snowman.classList.add('hop');
-      snowBurst();
+      jingle(); cheer();
       $('robotHint').classList.add('show');
-      setTimeout(() => go('captcha'), 2100);
-    }, 700);
+      setTimeout(() => go('captcha'), 2400);
+    }, 650);
   }
   box.addEventListener('click', verifyHuman);
   $('robotLabel').addEventListener('click', verifyHuman);
   box.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter'){ e.preventDefault(); verifyHuman(); } });
-  wrap.addEventListener('click', () => { snowman.classList.remove('hop'); void snowman.offsetWidth; snowman.classList.add('hop'); snowBurst(); });
+  wrap.addEventListener('click', () => { cheer(); tone(1047, 0, .3, .06); tone(1319, .1, .4, .06); });
 
   /* ---------- SCREEN 2 ---------- */
   const items = [
-    { name:'Shoveling snow',        quip:'Shoveling snow? You might be a robot. We’ll allow it.' },
+    { name:'Shoveling snow',    stress:true },
     { name:'Hot cocoa' },
     { name:'Snow globe' },
-    { name:'Holiday traffic',       quip:'Holiday traffic brings you joy? Respect.' },
+    { name:'Holiday traffic',   stress:true },
     { name:'Gifts' },
-    { name:'Long checkout lines',   quip:'Long lines? Your patience is a gift.' },
-    { name:'A good pup' },
+    { name:'Long checkout lines', stress:true },
+    { name:'A happy pup' },
     { name:'Holiday dinner' },
     { name:'Gingerbread cookies' },
   ];
   const grid = $('grid'), msg = $('capMsg');
-  const tickSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
-  items.forEach((it, i) => {
+  const tick = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  const tiles = items.map((it, i) => {
     const t = document.createElement('div');
     t.className = 'tile'; t.tabIndex = 0;
     t.setAttribute('role','checkbox'); t.setAttribute('aria-checked','false'); t.setAttribute('aria-label', it.name);
-    t.innerHTML = `<img src="assets/tile${i}.png" alt=""><span class="tick">${tickSvg}</span>`;
+    t.innerHTML = `<img src="assets/tile${i}.jpg" alt=""><span class="cb">${tick}</span>`;
     const toggle = () => {
       const on = t.classList.toggle('selected');
       t.setAttribute('aria-checked', on);
-      tone(on ? 880 + i*40 : 520, 0, .25, .07);
-      if (on && it.quip) showMsg(it.quip, true);
-      else if (msg.classList.contains('show') && !msg.classList.contains('fun')) hideMsg();
+      tone(on ? 880 + i*40 : 520, 0, .22, .06);
+      hideMsg();
     };
     t.addEventListener('click', toggle);
     t.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter'){ e.preventDefault(); toggle(); } });
     grid.appendChild(t);
+    return t;
   });
   let msgTimer;
-  function showMsg(text, fun){
-    msg.textContent = text; msg.classList.toggle('fun', !!fun); msg.classList.add('show');
-    clearTimeout(msgTimer); msgTimer = setTimeout(hideMsg, 3200);
-  }
+  function showMsg(text){ msg.textContent = text; msg.classList.add('show'); clearTimeout(msgTimer); msgTimer = setTimeout(hideMsg, 3200); }
   function hideMsg(){ msg.classList.remove('show'); }
+  function clearAll(){ tiles.forEach(t => { t.classList.remove('selected'); t.setAttribute('aria-checked','false'); }); hideMsg(); }
 
-  $('btnReload').addEventListener('click', () => {
-    grid.querySelectorAll('.tile').forEach(t => { t.classList.remove('selected'); t.setAttribute('aria-checked','false'); });
-    hideMsg();
-  });
+  $('btnReload').addEventListener('click', clearAll);
   $('btnAudio').addEventListener('click', chime);
-  const tip = $('tip');
-  $('btnInfo').addEventListener('click', e => { e.stopPropagation(); tip.classList.toggle('show'); });
-  document.addEventListener('click', () => tip.classList.remove('show'));
 
   $('btnVerify').addEventListener('click', () => {
-    const sel = grid.querySelectorAll('.tile.selected');
-    if (!sel.length){
+    const picked = tiles.filter(t => t.classList.contains('selected'));
+    if (!picked.length){
       showMsg('Please select at least one thing that brings you joy.');
-      grid.querySelectorAll('.tile').forEach(t => { t.classList.remove('shake'); void t.offsetWidth; t.classList.add('shake'); });
+      tiles.forEach(t => { t.classList.remove('shake'); void t.offsetWidth; t.classList.add('shake'); });
       return;
     }
     const v = $('btnVerify');
     v.classList.add('loading');
-    setTimeout(() => { v.classList.remove('loading'); chime(); go('final'); }, 1100);
+    setTimeout(() => {
+      v.classList.remove('loading');
+      const stressed = picked.some(t => items[tiles.indexOf(t)].stress);
+      if (stressed){ oops(); openModal(); }
+      else { chime(); go('final'); }
+    }, 900);
   });
 
-  /* ---------- SCREEN 3 ---------- */
-  const hearth = document.querySelector('.hearth'), snowfall = $('snowfall');
-  let sparkTimer;
-  function startFinal(){
-    // sparks rising from the flame
-    clearInterval(sparkTimer);
-    sparkTimer = setInterval(() => {
-      const s = document.createElement('i');
-      s.className = 'spark';
-      s.style.left = (290 + Math.random()*20) + 'px';
-      s.style.top = (230 + Math.random()*20) + 'px';
-      s.style.setProperty('--dx', (Math.random()*40-20) + 'px');
-      s.style.animationDuration = (1 + Math.random()) + 's';
-      const sz = 2 + Math.random()*4; s.style.width = s.style.height = sz + 'px';
-      hearth.appendChild(s);
-      setTimeout(() => s.remove(), 2200);
-    }, 260);
-    // twinkle the drawn sparkles
-    if (!hearth.querySelector('.twinkle')){
-      [[57,226],[22,283],[533,232],[566,273]].forEach(([x,y],i) => {
-        const tw = document.createElement('i'); tw.className = 'twinkle';
-        tw.style.left = x+'px'; tw.style.top = y+'px'; tw.style.animationDelay = (i*.7)+'s';
-        hearth.appendChild(tw);
-      });
-    }
-    // gentle snowfall
-    if (!snowfall.childElementCount){
-      for (let i = 0; i < 46; i++){
-        const f = document.createElement('i');
-        const sz = 3 + Math.random()*6;
-        f.style.width = f.style.height = sz + 'px';
-        f.style.left = (Math.random()*100) + '%';
-        f.style.opacity = .5 + Math.random()*.5;
-        f.style.setProperty('--dx', (Math.random()*120-60) + 'px');
-        f.style.animationDuration = (9 + Math.random()*10) + 's';
-        f.style.animationDelay = (-Math.random()*18) + 's';
-        snowfall.appendChild(f);
+  /* ---------- try again ---------- */
+  const dim = $('dim'), modal = $('modal');
+  function placeModal(){
+    // centre the dialog over the captcha (a little higher on desktop, as in the design)
+    const r = $('captcha').getBoundingClientRect(), s = stage.getBoundingClientRect();
+    const mob = stage.classList.contains('mob');
+    const centre = (r.top + r.height/2 - s.top) / scale + (mob ? 0 : -52);
+    modal.style.top = (centre - modal.offsetHeight/2) + 'px';
+  }
+  function openModal(){
+    dim.classList.add('show'); placeModal(); modal.classList.add('show');
+    setTimeout(() => $('btnTry').focus(), 60);
+  }
+  $('btnTry').addEventListener('click', () => {
+    dim.classList.remove('show'); modal.classList.remove('show');
+    // back to the picker: let go of the stressful picks so they can choose again
+    tiles.forEach((t, i) => {
+      if (items[i].stress && t.classList.contains('selected')){
+        t.classList.remove('selected'); t.setAttribute('aria-checked','false');
+        t.classList.remove('shake'); void t.offsetWidth; t.classList.add('shake');
       }
+    });
+    tiles[0].focus({preventScroll:true});
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('show')) $('btnTry').click(); });
+
+  /* ---------- SCREEN 3 ---------- */
+  const snowfall = $('snowfall');
+  function letItSnow(on){
+    snowfall.innerHTML = '';
+    if (!on) return;
+    for (let i = 0; i < 60; i++){
+      const f = document.createElement('i');
+      const sz = 4 + Math.random()*7;
+      f.style.width = f.style.height = sz + 'px';
+      f.style.left = (Math.random()*100) + '%';
+      f.style.background = Math.random() < .35 ? '#9cc8f0' : '#ffffff';
+      f.style.boxShadow = '0 0 3px rgba(60,120,200,.35)';
+      f.style.opacity = .55 + Math.random()*.45;
+      f.style.setProperty('--dx', (Math.random()*140 - 70) + 'px');
+      f.style.animationDuration = (10 + Math.random()*12) + 's';
+      f.style.animationDelay = (-Math.random()*20) + 's';
+      snowfall.appendChild(f);
     }
   }
-  function stopFinal(){ clearInterval(sparkTimer); }
-
   $('btnReplay').addEventListener('click', () => {
     box.classList.remove('checked'); box.setAttribute('aria-checked','false');
     $('robotHint').classList.remove('show');
-    $('btnReload').click();
+    clearAll();
     go('robot');
   });
+
+  addEventListener('resize', fit); fit();
 })();
 </script>
 </body>
